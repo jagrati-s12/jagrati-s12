@@ -23,19 +23,6 @@
 <h1>profile assets — local preview</h1>
 <p class="missing">Each asset is shown against both a dark and a light card, the way GitHub will render it.</p>
 
-<h2>animated header <button id="replay-header">replay animation</button></h2>
-<div class="row">
-  <div class="card"><span class="tag">header.svg</span>
-    <img class="header-svg" src="assets/header.svg" width="800" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'missing',textContent:'not generated yet — run build_header.py'}))"></div>
-</div>
-<script>
-  document.getElementById('replay-header').onclick = () => {
-    document.querySelectorAll('img.header-svg').forEach(img => {
-      img.src = 'assets/header.svg?' + Date.now();
-    });
-  };
-</script>
-
 <h2>portrait <button id="replay">replay the load-in</button></h2>
 <div class="row">
   <div class="card"><span class="tag">portrait.svg (on dark)</span>
