@@ -149,11 +149,31 @@ def build_svg(panels: list[dict], out_path: Path) -> None:
     .s5-wrap {{ opacity: 0; animation: scene5Wrap 18s cubic-bezier(0.22, 1, 0.36, 1) infinite; }}
     .s6 {{ opacity: 0; animation: scene6 18s cubic-bezier(0.22, 1, 0.36, 1) infinite; }}
 
-    /* Pill internal states (Thinking -> Searching -> Planning) */
+    /* Pill internal states (AI / ML... -> DSA... -> Web Dev...) */
     .state-think {{ opacity: 0; animation: pillThink 18s ease-in-out infinite; }}
     .state-search {{ opacity: 0; animation: pillSearch 18s ease-in-out infinite; }}
     .state-plan {{ opacity: 0; animation: pillPlan 18s ease-in-out infinite; }}
     .aurora-drift {{ animation: auroraDrift 6s ease-in-out infinite alternate; }}
+    .branch-sway {{ animation: branchSway 7s ease-in-out infinite alternate; transform-origin: 0px 0px; }}
+    .petal-fall-1 {{ animation: petalFall1 6s ease-in-out infinite; }}
+    .petal-fall-2 {{ animation: petalFall2 7s ease-in-out infinite; }}
+
+    @keyframes branchSway {{
+      0%   {{ transform: rotate(-1.2deg); }}
+      100% {{ transform: rotate(1.5deg); }}
+    }}
+    @keyframes petalFall1 {{
+      0%   {{ opacity: 0; transform: translate(0px, 0px) rotate(0deg); }}
+      20%  {{ opacity: 0.75; }}
+      80%  {{ opacity: 0.65; }}
+      100% {{ opacity: 0; transform: translate(-28px, 110px) rotate(55deg); }}
+    }}
+    @keyframes petalFall2 {{
+      0%   {{ opacity: 0; transform: translate(0px, 0px) rotate(0deg); }}
+      25%  {{ opacity: 0.7; }}
+      85%  {{ opacity: 0.5; }}
+      100% {{ opacity: 0; transform: translate(24px, 95px) rotate(-45deg); }}
+    }}
 
     /* Staggered collage panels */
     .p1 {{ opacity: 0; animation: pop1 18s cubic-bezier(0.22, 1, 0.36, 1) infinite; }}
@@ -284,38 +304,73 @@ def build_svg(panels: list[dict], out_path: Path) -> None:
     </g>
   </g>
 
-  <!-- SCENE 3: Glassmorphic Pill (Thinking... -> Searching... -> Planning...) -->
+  <!-- SCENE 3: Monochrome Blossom Branches + Frosted Glass Pill (AI / ML... -> DSA... -> Web Dev...) -->
   <g class="s3" style="transform-origin: 400px 200px;">
+    <!-- Animated monochrome cherry-blossom branches (from ikigai video) -->
+    <g class="branch-sway" stroke="#262626" fill="none" stroke-linecap="round">
+      <!-- Top-left main branch -->
+      <path d="M -10 18 Q 115 48 215 112 Q 260 138 305 152" stroke-width="3.2" opacity="0.85"/>
+      <path d="M 95 45 Q 145 18 190 26" stroke-width="1.8" opacity="0.75"/>
+      <path d="M 165 84 Q 182 124 205 155" stroke-width="1.6" opacity="0.7"/>
+      <!-- Monochrome blossoms -->
+      <g fill="#f5f5f5" stroke="#222" stroke-width="1.1">
+        <circle cx="190" cy="26" r="8"/><circle cx="182" cy="18" r="5"/><circle cx="198" cy="20" r="5"/>
+        <circle cx="215" cy="112" r="9"/><circle cx="206" cy="105" r="5.5"/><circle cx="224" cy="106" r="5.5"/>
+        <circle cx="148" cy="28" r="6"/><circle cx="268" cy="138" r="7"/>
+      </g>
+      <g fill="#222">
+        <circle cx="190" cy="26" r="2.2"/><circle cx="215" cy="112" r="2.5"/><circle cx="268" cy="138" r="2"/>
+      </g>
+    </g>
+
+    <!-- Top-right subtle branch -->
+    <g stroke="#2a2a2a" fill="none" stroke-linecap="round" opacity="0.75">
+      <path d="M 810 340 Q 690 305 605 255 Q 565 232 530 225" stroke-width="2.6"/>
+      <path d="M 680 296 Q 660 335 635 358" stroke-width="1.6"/>
+      <g fill="#efefef" stroke="#222" stroke-width="1">
+        <circle cx="605" cy="255" r="8"/><circle cx="597" cy="248" r="5"/><circle cx="613" cy="248" r="5"/>
+        <circle cx="635" cy="358" r="6.5"/><circle cx="712" cy="312" r="7"/>
+      </g>
+      <g fill="#222">
+        <circle cx="605" cy="255" r="2"/><circle cx="712" cy="312" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- Gently falling monochrome petals -->
+    <ellipse cx="265" cy="115" rx="4.5" ry="2.5" fill="#d4d4d4" stroke="#333" stroke-width="0.7" class="petal-fall-1"/>
+    <ellipse cx="555" cy="215" rx="4" ry="2.2" fill="#e5e5e5" stroke="#333" stroke-width="0.7" class="petal-fall-2"/>
+
+    <!-- Monochrome Frosted-Glass Pill -->
     <g filter="url(#pillShadow)">
       <g clip-path="url(#pillClip)">
-        <!-- Dark glass base -->
-        <rect x="210" y="152" width="380" height="96" fill="#18181c"/>
+        <!-- Charcoal ink base -->
+        <rect x="210" y="152" width="380" height="96" fill="#161618"/>
 
-        <!-- State 1: Thinking... (amber + violet + white aurora) -->
+        <!-- State 1: AI / ML... (soft silver + warm slate ink-wash) -->
         <g class="state-think">
           <g class="aurora-drift" filter="url(#auroraBlur)">
-            <ellipse cx="265" cy="235" rx="95" ry="48" fill="#f59e0b" opacity="0.88"/>
-            <ellipse cx="400" cy="245" rx="110" ry="42" fill="#e5e7eb" opacity="0.65"/>
-            <ellipse cx="535" cy="232" rx="95" ry="50" fill="#7c3aed" opacity="0.90"/>
-            <ellipse cx="450" cy="175" rx="70" ry="30" fill="#fb923c" opacity="0.55"/>
+            <ellipse cx="275" cy="225" rx="105" ry="52" fill="#d4d4d8" opacity="0.62"/>
+            <ellipse cx="405" cy="240" rx="115" ry="44" fill="#a1a1aa" opacity="0.52"/>
+            <ellipse cx="530" cy="215" rx="100" ry="50" fill="#52525b" opacity="0.78"/>
+            <ellipse cx="430" cy="172" rx="75" ry="30" fill="#f4f4f5" opacity="0.38"/>
           </g>
         </g>
 
-        <!-- State 2: Searching... (monochrome/warm silver light-sweep) -->
+        <!-- State 2: DSA... (monochrome light-sweep) -->
         <g class="state-search">
           <g class="aurora-drift" filter="url(#auroraBlur)">
-            <ellipse cx="280" cy="195" rx="95" ry="55" fill="#d4d4d8" opacity="0.52"/>
-            <ellipse cx="410" cy="182" rx="85" ry="46" fill="#a8a29e" opacity="0.58"/>
-            <ellipse cx="525" cy="215" rx="95" ry="52" fill="#27272a" opacity="0.85"/>
+            <ellipse cx="285" cy="195" rx="95" ry="55" fill="#e4e4e7" opacity="0.58"/>
+            <ellipse cx="415" cy="182" rx="90" ry="48" fill="#a8a29e" opacity="0.55"/>
+            <ellipse cx="530" cy="215" rx="95" ry="52" fill="#27272a" opacity="0.88"/>
           </g>
         </g>
 
-        <!-- State 3: Planning... (electric cyan + crimson aurora) -->
+        <!-- State 3: Web Dev... (charcoal & pearl mist) -->
         <g class="state-plan">
           <g class="aurora-drift" filter="url(#auroraBlur)">
-            <ellipse cx="290" cy="200" rx="115" ry="62" fill="#0ea5e9" opacity="0.92"/>
-            <ellipse cx="515" cy="200" rx="115" ry="62" fill="#ef4444" opacity="0.92"/>
-            <ellipse cx="400" cy="195" rx="65" ry="42" fill="#38bdf8" opacity="0.50"/>
+            <ellipse cx="290" cy="200" rx="115" ry="60" fill="#71717a" opacity="0.75"/>
+            <ellipse cx="515" cy="200" rx="115" ry="60" fill="#e4e4e7" opacity="0.58"/>
+            <ellipse cx="400" cy="195" rx="70" ry="40" fill="#3f3f46" opacity="0.68"/>
           </g>
         </g>
 
@@ -327,10 +382,10 @@ def build_svg(panels: list[dict], out_path: Path) -> None:
       <rect x="210.75" y="152.75" width="378.5" height="94.5" rx="47.25" fill="none" stroke="url(#pillBorder)" stroke-width="1.5"/>
     </g>
 
-    <!-- Pill Labels -->
-    <text x="400" y="210" text-anchor="middle" class="pill-label state-think">Thinking...</text>
-    <text x="400" y="210" text-anchor="middle" class="pill-label state-search">Searching...</text>
-    <text x="400" y="210" text-anchor="middle" class="pill-label state-plan">Planning...</text>
+    <!-- Pill Labels (Jagrati's work) -->
+    <text x="400" y="210" text-anchor="middle" class="pill-label state-think">AI / ML...</text>
+    <text x="400" y="210" text-anchor="middle" class="pill-label state-search">DSA...</text>
+    <text x="400" y="210" text-anchor="middle" class="pill-label state-plan">Web Dev...</text>
   </g>
 
   <!-- SCENE 4: 4 elements -->
